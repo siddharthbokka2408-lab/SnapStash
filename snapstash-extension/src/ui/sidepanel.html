@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapStash Side Panel</title>
+  <link rel="stylesheet" href="tray.css" />
+</head>
+<body data-mode="sidepanel">
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="" class="brand-icon" />
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-name">SnapStash</span>
+            <span class="badge-ephemeral">DOCKED</span>
+          </div>
+          <div id="storage-summary" class="storage-summary">0 snips • 0 B</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-sidepanel" class="icon-btn" hidden></button>
+        <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="10" r="2.7" />
+            <path d="M10 2.6v1.7M10 15.7v1.7M4.8 4.8l1.2 1.2M14 14l1.2 1.2M2.6 10h1.7M15.7 10h1.7M4.8 15.2L6 14M14 6l1.2-1.2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="btn-clear-all" class="btn-ghost-danger" title="Clear all temporary screenshots" hidden>Clear</button>
+      </div>
+    </header>
+
+    <section class="capture-bar">
+      <button id="btn-snip-area" class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13" stroke-linecap="round" />
+          <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Snip Area</span>
+        <kbd>Alt+Shift+S</kbd>
+      </button>
+      <button id="btn-snip-visible" class="btn-secondary" title="Capture visible viewport (Alt+Shift+V)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="2.5" y="4" width="15" height="12" rx="2" />
+          <circle cx="10" cy="10" r="2.2" />
+        </svg>
+        <span>Tab</span>
+      </button>
+      <button id="btn-paste-clipboard" class="btn-secondary" title="Import image from clipboard (or press Ctrl+V)">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="5" y="4.5" width="10" height="12.5" rx="1.8" />
+          <path d="M7.5 4.5V3.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1" />
+        </svg>
+        <span>+ Paste</span>
+      </button>
+    </section>
+
+    <section class="ttl-strip">
+      <div class="ttl-label">
+        <span>Auto-expire</span>
+        <div id="ttl-pills" class="ttl-pills"></div>
+      </div>
+      <div class="disk-status" title="Screenshots live in temporary browser storage only — nothing is saved to your PC folders">
+        <span class="status-dot"></span>
+        <span>0 PC files</span>
+      </div>
+    </section>
+
+    <main id="main-view" class="tray-main">
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" stroke-linecap="round" />
+            <rect x="7.5" y="7.5" width="9" height="9" rx="1.5" stroke-dasharray="2.5 2.5" />
+          </svg>
+        </div>
+        <h2>Docked &amp; ready for Gemini / LLMs</h2>
+        <p>Keep this panel open beside Gemini, ChatGPT, or Claude. Snip across any tab with <kbd>Alt+Shift+S</kbd> and click <strong>Paste to Page</strong> to insert right into your prompt.</p>
+      </div>
+      <div id="snip-list" class="snip-list"></div>
+    </main>
+
+    <section id="settings-view" class="settings-view" hidden>
+      <div class="settings-header">
+        <h2>Temporary Storage Settings</h2>
+        <button id="btn-close-settings" class="btn-secondary small">Done</button>
+      </div>
+      <div class="settings-group">
+        <label class="setting-row">
+          <div>
+            <div class="setting-title">Default auto-expire timer</div>
+            <div class="setting-desc">Unpinned screenshots are automatically deleted after this time.</div>
+          </div>
+          <select id="setting-ttl" class="select-input">
+            <option value="5">5 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="240">4 hours</option>
+            <option value="1440">24 hours</option>
+            <option value="0">Session only</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title">Image storage format</div>
+            <div class="setting-desc">WebP saves ~75% browser space; always pastes as crisp PNG.</div>
+          </div>
+          <select id="setting-format" class="select-input">
+            <option value="image/webp">WebP (Compact)</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title">Max stored screenshots</div>
+            <div class="setting-desc">Oldest unpinned snip is evicted automatically above limit.</div>
+          </div>
+          <select id="setting-max-items" class="select-input">
+            <option value="10">10 snips</option>
+            <option value="25">25 snips</option>
+            <option value="50">50 snips</option>
+          </select>
+        </label>
+
+        <label class="setting-row toggle-row">
+          <div>
+            <div class="setting-title">Auto-copy after snipping</div>
+            <div class="setting-desc">Immediately put new snips on your clipboard for Ctrl+V.</div>
+          </div>
+          <input id="setting-autocopy" type="checkbox" class="toggle-input" />
+        </label>
+
+        <label class="setting-row toggle-row">
+          <div>
+            <div class="setting-title">Clear on browser restart</div>
+            <div class="setting-desc">Wipe all unpinned screenshots when Chrome restarts.</div>
+          </div>
+          <input id="setting-clear-startup" type="checkbox" class="toggle-input" />
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <button id="btn-apply-ttl-all" class="btn-secondary small">Apply timer to active snips</button>
+        <button id="btn-shortcuts" class="btn-secondary small">Edit Chrome shortcuts</button>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-card">
+        <div class="lightbox-top">
+          <div id="lightbox-meta" class="lightbox-meta"></div>
+          <button id="btn-close-lightbox" class="icon-btn" aria-label="Close preview">✕</button>
+        </div>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" alt="Screenshot preview" />
+        </div>
+        <div class="lightbox-actions">
+          <button id="lightbox-paste" class="btn-primary small">Paste to Page</button>
+          <button id="lightbox-copy" class="btn-secondary small">Copy PNG</button>
+          <button id="lightbox-download" class="btn-secondary small">Save to PC</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script type="module" src="tray.js"></script>
+</body>
+</html>

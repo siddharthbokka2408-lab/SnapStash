@@ -1,30 +1,33 @@
-# SnapStash — Temporary Screenshot Tray (Chrome Extension)
+﻿# SnapStash
 
-Take temporary, auto-expiring screenshots across any website and paste them straight into **Gemini**, **ChatGPT**, **Claude**, or any web app — without cluttering your Windows `Pictures/Screenshots` or `Downloads` folder.
+Temporary, auto-expiring screenshots without cluttering your Windows `Pictures\Screenshots` or `Downloads` folders.
 
-## Features
+---
 
-- **Area Snip (`Alt+Shift+S`)**: Drag a selection rectangle on any webpage (like Windows Snipping Tool) with live `W × H` dimensions.
-- **Visible Tab Capture (`Alt+Shift+V`)**: Snapshot the current viewport in one click or shortcut.
-- **Zero PC Disk Clutter**: Screenshots are stored temporarily inside the browser's private IndexedDB storage (compact WebP by default, ~75% smaller) and never written to your PC folders.
-- **Auto-Expire Timers**: Choose `5m`, `15m`, `30m`, `1h` (default), `4h`, `24h`, or `Session only`. A background worker automatically purges expired snips every minute.
-- **One-Click Paste to Gemini / LLMs**:
-  - **Paste to Page**: Injects the PNG directly into the active prompt box (Gemini, ChatGPT, Claude, etc.) or page file uploader.
-  - **Copy**: Copies lossless PNG to clipboard so `Ctrl+V` works anywhere.
-  - **Dockable Side Panel**: Keep SnapStash open right beside your LLM chat while snipping across other tabs.
-- **Pin, Extend (`+15m`), & `Ctrl+V` Import**: Pin active screenshots to pause their expiry timer, or press `Ctrl+V` / drop an image inside the tray to stash it temporarily.
+## 1. SnapStash v2 — Windows Desktop Toolkit (Recommended)
 
-## How to Load in Chrome (30 seconds)
+Works system-wide across **VS Code, Windows Terminal, CMD, Antigravity, Claude, ChatGPT, Gemini, PDFs, and any desktop app**.
 
-1. Open `chrome://extensions` in Chrome.
-2. Enable **Developer mode** (top-right toggle).
-3. Click **Load unpacked** and select this `snapstash-extension` folder.
-4. Pin **SnapStash** to your Chrome toolbar for quick access.
+- **Separate shortcut:** Keep `Win + Shift + S` for permanent Windows screenshots and use **`Ctrl + Alt + S`** for temporary SnapStash captures.
+- **Name immediately on capture:** Name snips right after cropping (e.g., `agy-1`, `c-1`) with smart auto-increment tags (`agy-2`, `c-2`).
+- **Quick markup & secret blur:** Pixelate/blur API keys or tokens, highlight, draw red callout boxes, or sketch with the pen before saving.
+- **Instant search & paste (`Ctrl + Alt + X`):** Type a snip name, press `Enter` to copy & jump straight back to your app for `Ctrl + V`—or drag thumbnails directly into any app.
+- **Bounded ephemeral storage:** Configurable auto-delete timer (**5 min – 24 hrs**) and snippet cap (**15 – 50**).
+- **Start with Windows:** Optional silent launch into the System Tray (`--tray`).
 
-## Shortcuts
+### Install v2 (Windows)
+1. Download **`SnapStash-v2.0.0-win-x64.zip`** from [**Releases**](https://github.com/siddharthbokka2408-lab/SnapStash/releases/latest).
+2. Extract the zip and double-click **`SnapStash.exe`**.
 
-- `Alt+Shift+S` — Snip selected region on the active tab
-- `Alt+Shift+V` — Capture visible tab
-- `Alt+Shift+X` — Open SnapStash tray
+*(Build from source: run `snapstash-desktop\build.bat` on Windows — requires no extra SDKs.)*
 
-Customize shortcuts anytime at `chrome://extensions/shortcuts`.
+---
+
+## 2. SnapStash v1 — Chrome Extension
+
+Browser-only Manifest V3 extension with region snipping (`Alt + Shift + S`), a dockable **Side Panel** for Gemini/ChatGPT/Claude, and **1-click Paste to Page**.
+
+### Install v1 (Chrome / Edge / Brave)
+1. Download **`snapstash-extension.zip`** from the [`v1.0.0` release](https://github.com/siddharthbokka2408-lab/SnapStash/releases/tag/v1.0.0) (or use the `snapstash-extension/` folder).
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder.
